@@ -37,9 +37,9 @@ syn keyword gitoliteRepo            repo contained
 syn keyword gitoliteSpecialRepo     CREATOR
 
 " normal gitolite rule lines
-syn match   gitoliteRuleLine        '^\s*\(-\|C\|R\|RW+\?C\?D\?\)\s[^#]*' contains=gitoliteRule,gitoliteCreateRule,gitoliteDenyRule,gitoliteRefex,gitoliteUsers,gitoliteGroup
-syn match   gitoliteRule            '\(^\s*\)\@<=\(-\|C\|R\|RW+\?C\?D\?\)\s\@=' contained
-syn match   gitoliteRefex           '\(^\s*\(-\|R\|RW+\?C\?D\?\)\s\+\)\@<=\S.\{-}\(\s*=\)\@=' contains=gitoliteSpecialRefex
+syn match   gitoliteRuleLine        '^\s*\(-\|C\|R\|RW+\?C\?D\?\|name\|owner\|desc\|category\)\s[^#]*' contains=gitoliteRule,gitoliteCreateRule,gitoliteDenyRule,gitoliteRefex,gitoliteUsers,gitoliteGroup
+syn match   gitoliteRule            '\(^\s*\)\@<=\(-\|C\|R\|RW+\?C\?D\?\|name\|owner\|desc\|category\)\s\@=' contained
+syn match   gitoliteRefex           '\(^\s*\(-\|R\|RW+\?C\?D\?\|name\|owner\|desc\|category\)\s\+\)\@<=\S.\{-}\(\s*=\)\@=' contains=gitoliteSpecialRefex
 syn match   gitoliteSpecialRefex    'NAME/'
 syn match   gitoliteSpecialRefex    '/USER/'
 syn match   gitoliteCreateRule      '\(^\s*C\s.*=\s*\)\@<=\S[^#]*[^# ]' contained contains=gitoliteGroup
@@ -64,7 +64,7 @@ syn match   gitoliteTplRole         '\S\+\s*='he=e-1 contained
 
 " catch normal gitolite rules appearing in template-data section
 syn match   gitoliteTplError        '^\s*repo[^=]*$' contained
-syn match   gitoliteTplError        '^\s*\(-\|R\|RW+\?C\?D\?\)\s'he=e-1 contained
+syn match   gitoliteTplError        '^\s*\(-\|R\|RW+\?C\?D\?\|name\|owner\|desc\|category\)\s'he=e-1 contained
 syn match   gitoliteTplError        '^\s*\(config\|option\|include\|subconf\)\s'he=e-1 contained
 syn match   gitoliteTplError        '^\s*@\S\+\s*=' contained contains=NONE
 
